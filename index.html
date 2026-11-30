@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OLED detects latent exceptions in robot task execution through transferable semantic rules, joint Jev visual assessment, and temporal inference.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#314d9a">
+  <meta property="og:title" content="OLED · Online Latent Exception Detector">
+  <meta property="og:description" content="Semantic rules, joint visual assessment, and contextual confirmation for monitoring embodied tasks.">
+  <meta property="og:type" content="website">
+  <title>OLED | Online Latent Exception Detector</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="publication.css">
+  <script src="assets/data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="organization-brand" href="#top" aria-label="OLED project home"><img src="assets/branding/jushi-intelligence.png" width="4096" height="960" alt="具识智能 · JUSHI Intelligence" fetchpriority="high"></a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero container" id="top" aria-labelledby="paper-title">
+      <h1 id="paper-title">OLED: Online Latent Exception Detector via Semantic Rules and Jev for Embodied Tasks</h1>
+      <div class="hero-rule" aria-hidden="true"></div>
+      <p class="author-line">Anonymous submission</p>
+      <div class="hero-actions" aria-label="Project links">
+        <button class="button button-pending" type="button" disabled title="arXiv link coming soon"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h7l3 3v12H5zM11.5 2.5v4H15M7.5 10h5M7.5 13h5"/></svg>Paper (coming soon)</button>
+        <a class="button button-dark" href="https://github.com/xinshangqiu/OLED" target="_blank" rel="noopener"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6.5 5-5 5 5 5m7-10 5 5-5 5M11.5 3l-3 14"/></svg>Code</a>
+        <a class="button button-dark" href="#demos"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7 4 9 6-9 6z"/></svg>Demos</a>
+      </div>
+      <figure class="intro-teaser" aria-labelledby="intro-teaser-caption">
+        <div class="intro-examples">
+          <div class="intro-panel">
+            <button class="image-zoom" type="button" data-lightbox="assets/figures/intro-seen.svg" data-caption="Seen task: cup into bowl" aria-label="Enlarge the seen-task example from the Introduction">
+              <img src="assets/figures/intro-seen.svg" width="945" height="356" alt="Seen task: cup into bowl. The introduction figure marks exception onset at frame 93, RND's first alarm at 25, and the VLM and OLED first alarms at 100." fetchpriority="high">
+              <span class="intro-zoom-label">Enlarge example</span>
+            </button>
+          </div>
+          <div class="intro-panel">
+            <button class="image-zoom" type="button" data-lightbox="assets/figures/intro-unseen.svg" data-caption="Unseen task: pen onto plate" aria-label="Enlarge the unseen-task example from the Introduction">
+              <img src="assets/figures/intro-unseen.svg" width="945" height="360" alt="Unseen task: pen onto plate. The introduction figure marks exception onset at frame 121, OLED's first alarm at 125, VLM's first alarm at 150, and no RND alarm." fetchpriority="high">
+              <span class="intro-zoom-label">Enlarge example</span>
+            </button>
+          </div>
+        </div>
+        <div class="intro-legend" aria-label="Methods shown in the examples">
+          <span><i class="intro-symbol intro-symbol-rnd" aria-hidden="true"></i>RND</span>
+          <span><i class="intro-symbol intro-symbol-vlm" aria-hidden="true"></i>VLM</span>
+          <span><i class="intro-symbol intro-symbol-oled" aria-hidden="true"></i>OLED</span>
+        </div>
+        <figcaption id="intro-teaser-caption"><strong>Exceptions emerge before task failure.</strong> Seen- and unseen-task examples from ViFailBack show exception onset and each method's first alarm. VLM denotes ViFailback-8B.</figcaption>
+      </figure>
+    </section>
+
+    <section class="abstract-section container" id="overview" aria-labelledby="abstract-title">
+      <div class="abstract-box">
+        <h2 id="abstract-title">Abstract</h2>
+        <p>Failures in embodied task execution often originate from exceptions that occur in earlier steps but remain undetected. By the time the resulting task failure becomes apparent, recovery may no longer be possible. Detecting such exceptions on unseen tasks requires distinguishing task-relevant violations from legitimate intermediate behavior. To address this challenge, we propose OLED (Online Latent Exception Detector), a dual-model framework for latent exception detection. OLED combines an online Jev-based judgment model for timely exception detection with an offline model that generates task-specific semantic rules from reusable source-task priors. A temporal controller integrates goal-related and event evidence across monitoring windows, deferring ambiguous goal-related exceptions according to manipulation context. The framework requires neither access to policy-internal signals nor risk-classifier training on target-task data. Across four simulation and real-robot datasets with task-disjoint evaluation, OLED improves balanced accuracy over ViFailback-8B by 3.1–10.3 percentage points. On ViFailBack, it increases strict ±25-frame window accuracy from 23.75% to 38.75%.</p>
+      </div>
+    </section>
+
+    <section class="section container" id="method" aria-labelledby="method-title">
+      <div class="section-heading"><h2 id="method-title">Method</h2><p>OLED combines reusable semantic rules, joint visual assessment, and temporal inference to distinguish task-relevant exceptions from legitimate intermediate behavior. Each monitoring window requires one Jev call.</p></div>
+      <div class="method-columns">
+        <article><span class="method-tag tag-green">Source-guided rules</span><h3>Specify what matters.</h3><p>An offline language model induces reusable rule families. Target-task instructions and the initial scene instantiate constraints, including when they apply and which intermediate states are acceptable.</p></article>
+        <article><span class="method-tag tag-blue">Joint visual assessment</span><h3>Read the scene in context.</h3><p>One Jev call jointly evaluates event violations, goal satisfaction, goal-related manipulation, and task engagement using shared visual observations and available motion cues.</p></article>
+        <article><span class="method-tag tag-purple">Temporal inference</span><h3>Decide when to report.</h3><p>Goal and event evidence are integrated over time. Contextual confirmation defers ambiguous goal candidates during manipulation and records the first emitted alarm.</p></article>
+      </div>
+      <figure class="method-figure">
+        <button class="image-zoom" type="button" data-lightbox="assets/figures/method.webp" data-caption="OLED method overview" aria-label="Enlarge the OLED method overview"><img src="assets/figures/method.webp" alt="OLED pipeline: source-guided task rules, joint Jev visual assessment of EVENT, GOAL, ACT and ENGAGE, and contextual temporal inference that emits or defers exception alarms." width="2400" height="1287" loading="lazy"><span class="zoom-label">Enlarge diagram</span></button>
+        <figcaption>Temporal state is maintained outside Jev, so confirmation requires no additional visual-model calls.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section container" id="results" aria-labelledby="results-title">
+      <div class="section-heading"><h2 id="results-title">Results across four datasets</h2><p>Task-disjoint evaluation on LIBERO-Pro, ViFailBack, SAFE-WidowX, and SAFE-Franka. Compare balanced accuracy, failure recall, and false-positive rate.</p></div>
+      <div class="result-overview" id="result-overview" aria-label="Balanced accuracy summary"></div>
+      <div class="results-card">
+        <div class="results-controls"><div class="segmented-control" id="dataset-picker" role="group" aria-label="Results dataset"></div><label class="metric-select">Metric<select id="metric-select"><option value="ba">Balanced accuracy</option><option value="recall">Failure recall</option><option value="fpr">False-positive rate</option></select></label></div>
+        <div class="chart-heading"><div><h3 id="results-chart-title">LIBERO-Pro</h3><p id="results-cohort">10 tasks · 200 trajectories</p></div><span id="metric-direction">Higher is better · %</span></div>
+        <div class="bar-chart" id="results-chart" role="img" aria-label="Failure detection performance"></div>
+        <p class="chart-note" id="results-note"></p>
+      </div>
+      <p class="source-note">Source: main paper, failure-detection comparison. BA = ½ × (failure recall + success specificity). SAFE results follow the paper’s aggregation protocol.</p>
+
+      <div class="results-detail-grid">
+        <article class="localization-panel">
+          <p class="eyebrow">Temporal localization</p><h3>Closer to the reference frame.</h3><p>Strict ±25-frame window accuracy on ViFailBack OOD80.</p>
+          <div class="localization-comparison"><div><span>ViFailback-8B</span><strong>23.75<small>%</small></strong><div class="comparison-track"><span style="width:59.375%"></span></div></div><div class="ours"><span>OLED</span><strong>38.75<small>%</small></strong><div class="comparison-track"><span style="width:96.875%"></span></div></div></div>
+          <p class="small-copy"><strong>MAE: 67.35 → 57.83 frames.</strong> Strict accuracy includes successful trajectories without alarms. MAE is computed over each method’s detected failures and measures reference-frame deviation, not physical response time.</p>
+        </article>
+        <article class="ablation-panel">
+          <p class="eyebrow">Temporal ablation</p><h3>Confirmation matters.</h3><p>Balanced accuracy on ViFailBack with each component removed.</p>
+          <div class="ablation-bars" id="ablation-chart"></div>
+          <p class="small-copy">Removing confirmation raises FPR from 33.33% to 73.33% on ViFailBack. Goal and event evidence help determine what to flag; context helps determine when.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="demos" aria-labelledby="demos-title">
+      <div class="container">
+        <div class="section-heading"><h2 id="demos-title">Demos</h2><p>Follow the task rule, visual observations, and recorded confidence around an alarm. Select a case and move through its five snapshots.</p></div>
+        <div class="case-picker" id="case-picker" role="group" aria-label="Choose an experiment case"></div>
+        <div class="demo-card">
+          <div class="demo-header"><div><p class="mini-label" id="case-dataset">SAFE-Franka</p><h3 id="case-title">A block lands beside its target</h3></div><span class="archive-tag">Recorded frame sequence</span></div>
+          <div class="demo-layout">
+            <div class="replay">
+              <div class="replay-image"><img id="case-image" src="assets/frames/block_ep9_000180.webp" width="1280" height="720" alt="Recorded block placement at the first alarm"><span class="image-frame" id="image-frame">FRAME 180</span><span class="image-status state state-red" id="image-status">First alarm</span></div>
+              <div class="replay-controls">
+                <button type="button" class="icon-button" id="play-frames" aria-label="Play the five recorded frames"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 3 11 7-11 7z"/></svg></button>
+                <div class="scrubber"><label class="sr-only" for="frame-slider">Recorded frame</label><input type="range" id="frame-slider" min="0" max="4" step="1" value="3"><div class="scrubber-labels"><span id="frame-start">f167</span><span>5 recorded snapshots · not real-time playback</span><span id="frame-end">f200</span></div></div>
+              </div>
+              <div class="frame-thumbnails" id="frame-thumbnails" role="group" aria-label="Select a recorded snapshot"></div>
+            </div>
+            <aside class="evidence-panel" aria-label="Rule and recorded evidence">
+              <div class="rule-block"><p class="mini-label">Task instruction</p><p id="case-task">Place the green block on the yellow block.</p></div>
+              <div class="rule-block rule-highlight"><p class="mini-label">Task-specific rule</p><p id="case-rule">Released green block must be on the yellow block.</p></div>
+              <div class="probability-heading"><div><p class="mini-label">Violation probability</p><span id="query-frame">Query at frame 180</span></div><strong id="current-probability">0.94</strong></div>
+              <div id="probability-chart" class="probability-chart"></div>
+              <div class="confirmation-steps"><div><span class="step-label">First accepted query</span><strong id="first-hit">f170 <small>0.93</small></strong></div><div><span class="step-label">First alarm</span><strong id="first-alarm">f180 <small>0.94</small></strong></div></div>
+              <p id="case-description" class="case-description">The green block tips beside the required support. Two adjacent accepted placement queries confirm the event.</p>
+            </aside>
+          </div>
+          <p class="demo-footnote">Displayed frames are a presentation subset. Post-alarm images provide retrospective context; qualitative transition intervals are not ground-truth localization errors. The replay displays saved observations and predictions.</p>
+        </div>
+        <noscript><p class="notice">Enable JavaScript to switch cases and inspect individual frames. The method overview and experiment images remain visible.</p></noscript>
+      </div>
+    </section>
+
+    <section class="section section-soft" id="real-world" aria-labelledby="real-title">
+      <div class="container real-world-layout">
+        <div class="real-world-copy"><h2 id="real-title">Real robot</h2><p>Cross-task transfer is evaluated on <strong>114 R1 trajectories</strong> collected with a fine-tuned π₀.₅ policy. Source-fitted detectors and decision parameters are frozen before evaluation on the other task.</p><div class="r1-metrics"><div><span>Block to Cube · target BA</span><strong>73.89<small>%</small></strong></div><div><span>Cube to Block · target BA</span><strong>69.37<small>%</small></strong></div></div><p class="small-copy">Target recall is 50.00% on Cube and 52.63% on Block. Results use pooled out-of-fold predictions with scene-disjoint partitions.</p></div>
+      </div>
+    </section>
+
+    <section class="section container" id="bibtex" aria-labelledby="bibtex-title">
+      <h2 id="bibtex-title">BibTeX</h2>
+      <pre class="citation-block" tabindex="0" role="region" aria-label="OLED BibTeX citation"><code>@article{oled2026,
+  title   = {{OLED}: Online Latent Exception Detector via Semantic Rules and {Jev} for Embodied Tasks},
+  author  = {Sun, Xueliang and Liu, Ziyi and Liu, Bo and Wang, Wanyou and
+             Tan, Qichen and Xu, Jiajie and Huang, He and Zhang, Min and Li, Zhijun},
+  journal = {arXiv preprint (forthcoming)},
+  year    = {2026}
+}</code></pre>
+    </section>
+  </main>
+
+  <footer class="site-footer container"><p>OLED project page. Layout inspired by <a href="https://hollow2003.github.io/CaAP-ProjectPage/" target="_blank" rel="noopener">CaAP</a>.</p></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-title"><div class="dialog-header"><h2 id="figure-dialog-title">Figure</h2><button type="button" class="button button-light" id="close-dialog">Close</button></div><img id="dialog-image" alt=""></dialog>
+  <div id="live-status" class="sr-only" role="status" aria-live="polite"></div>
+</body>
+</html>
